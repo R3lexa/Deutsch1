@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cornelia Funke – „Spionin der Kinder“</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;line-height:1.55;margin:24px;max-width:900px}
+    h1{margin:0 0 12px}
+    p{margin:0 0 12px}
+    .bar{display:flex;gap:10px;align-items:center;margin:12px 0 18px}
+    button{cursor:pointer;padding:10px 12px;border:1px solid #ccc;border-radius:8px;background:#f7f7f7}
+    button:hover{background:#eee}
+    #msg{font-size:14px;color:#0a6;min-height:1em}
+    .box{border:1px solid #e5e5e5;border-radius:10px;padding:16px}
+  </style>
+</head>
+<body>
+  <h1>Cornelia Funke – „Spionin der Kinder“</h1>
+
+  <div class="bar">
+    <button id="copyBtn" type="button">Alles kopieren</button>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+
+  <main id="content" class="box">
+    <p>Am 22. Juni findet an unserer Schule eine Veranstaltung für alle Schüler*innen und Lehrkräfte statt: Die Kinder- und Jugendbuchautorin Cornelia Funke ist zu Gast. Funke wurde am 10. Dezember 1958 in Dorsten (Nordrhein‑Westfalen) geboren und zählt heute zu den bekanntesten deutschen Autorinnen für junge Leserinnen und Leser. Sie arbeitet nicht nur als Schriftstellerin, sondern auch als Illustratorin, und viele ihrer Bücher sind international erfolgreich.</p>
+
+    <p>Nach dem Abitur zog Cornelia Funke nach Hamburg. Dort absolvierte sie eine Ausbildung zur Diplompädagogin, arbeitete anschließend mehrere Jahre als Erzieherin auf einem Bauspielplatz und studierte parallel Buchillustration in Hamburg. Über diese Arbeit als Illustratorin kam sie immer stärker zum eigenen Schreiben: Sie wollte nicht nur Geschichten anderer bebildern, sondern eigene Welten erfinden und erzählen. Später sammelte sie auch Erfahrungen mit Texten für das Medium Fernsehen, unter anderem durch Arbeit an Drehbüchern.</p>
+
+    <p>Für Cornelia Funke ist Schreiben mehr als ein Beruf – sie beschreibt es als etwas, das sie vollständig ergreift. Sie verbindet das Erzählen mit Magie: Wer schreibt, erschafft neue Räume im Kopf, und genau das spürt man in ihren Büchern. Ihre Geschichten sind oft fantastisch und detailreich, gleichzeitig aber nicht oberflächlich: Sie traut Kindern starke Themen zu, wenn sie so erzählt werden, dass sie Mut machen und nicht nur belasten. In diesem Zusammenhang nennt Funke sich selbst eine „Spionin der Kinder in der Welt der Erwachsenen“ – sie beobachtet genau, wie Kinder fühlen und denken, und bringt diese Sicht in ihre Bücher ein.</p>
+
+    <p>Außerdem engagiert sich Cornelia Funke dafür, dass Lesen und Geschichten lebendig bleiben: Der Verein „Cornelia Funke Baumhaus“ will Lesekultur fördern und Räume schaffen, in denen Kinder und Jugendliche Literatur entdecken, kreativ sein und sich austauschen können. Die Schulveranstaltung am 22. Juni ist deshalb eine gute Gelegenheit, die Autorin kennenzulernen und zu verstehen, warum ihre Geschichten so viele junge Menschen erreichen.</p>
+
+    <p><strong>Genutzte Materialien:</strong> M1–M7.</p>
+  </main>
+
+  <script>
+    const btn = document.getElementById('copyBtn');
+    const msg = document.getElementById('msg');
+    const content = document.getElementById('content');
+
+    async function copyAll() {
+      const text = content.innerText.trim();
+
+      try {
+        await navigator.clipboard.writeText(text);
+        msg.textContent = 'Скопировано.';
+        setTimeout(() => (msg.textContent = ''), 1500);
+      } catch (e) {
+        // Fallback (older browsers / non-HTTPS)
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          msg.textContent = 'Скопировано.';
+          setTimeout(() => (msg.textContent = ''), 1500);
+        } catch (err) {
+          msg.textContent = 'Не удалось скопировать. Скопируй вручную.';
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    btn.addEventListener('click', copyAll);
+  </script>
+</body>
+</html>
